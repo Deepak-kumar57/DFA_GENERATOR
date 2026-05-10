@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Convert regular expressions to NFA, DFA, and minimized DFA with interactive graph visualization and string testing.">
+  <title>AutomataViz — Regex to Finite Automata Converter</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- vis.js for graph visualization (pinned stable version) -->
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header__title">AutomataViz</h1>
+      <p class="header__subtitle">Regular Expression → NFA → DFA → Minimized DFA</p>
+      <p class="header__meta">CS224 Theory of Automata — Final Project</p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section" id="input-section">
+      <label for="regex-input">Regular Expression</label>
+      <div class="input-group">
+        <input type="text" id="regex-input" class="regex-input" placeholder="e.g. (a|b)*abb" autocomplete="off"
+          spellcheck="false">
+        <button class="btn btn-primary" id="convert-btn">
+          <span>⚡</span> Convert
+        </button>
+        <button class="btn btn-secondary" id="clear-btn">
+          Clear
+        </button>
+      </div>
+
+      <div class="examples">
+        <span class="examples-label">Examples:</span>
+        <button class="example-btn" data-regex="(a|b)*abb">(a|b)*abb</button>
+        <button class="example-btn" data-regex="a*b*">a*b*</button>
+        <button class="example-btn" data-regex="(a|b)*">(a|b)*</button>
+        <button class="example-btn" data-regex="ab(a|b)*">ab(a|b)*</button>
+        <button class="example-btn" data-regex="(a|b)*a(a|b)">(a|b)*a(a|b)</button>
+        <button class="example-btn" data-regex="a(a|b)*b">a(a|b)*b</button>
+      </div>
+    </section>
+
+    <!-- Error Display -->
+    <div id="error-display" class="error-display hidden"></div>
+
+    <!-- Results Section -->
+    <section id="results-section" class="hidden">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="nfa">NFA</button>
+        <button class="tab-btn" data-tab="dfa">DFA</button>
+        <button class="tab-btn" data-tab="min-dfa">Minimized DFA</button>
+      </div>
+
+      <!-- NFA Tab -->
+      <div id="tab-nfa" class="tab-panel active">
+        <div class="section-divider"><span>State Diagram</span></div>
+        <div id="nfa-graph" class="graph-container"></div>
+        <div class="section-divider"><span>Statistics</span></div>
+        <div id="nfa-stats"></div>
+        <div class="section-divider"><span>Transition Table</span></div>
+        <div id="nfa-table"></div>
+      </div>
+
+      <!-- DFA Tab -->
+      <div id="tab-dfa" class="tab-panel">
+        <div class="section-divider"><span>State Diagram</span></div>
+        <div id="dfa-graph" class="graph-container"></div>
+        <div class="section-divider"><span>Statistics</span></div>
+        <div id="dfa-stats"></div>
+        <div class="section-divider"><span>Transition Table</span></div>
+        <div id="dfa-table"></div>
+        <div class="section-divider"><span>State Mapping</span></div>
+        <div id="dfa-mapping"></div>
+      </div>
+
+      <!-- Minimized DFA Tab -->
+      <div id="tab-min-dfa" class="tab-panel">
+        <div class="section-divider"><span>State Diagram</span></div>
+        <div id="min-dfa-graph" class="graph-container"></div>
+        <div class="section-divider"><span>Statistics</span></div>
+        <div id="min-dfa-stats"></div>
+        <div class="section-divider"><span>Transition Table</span></div>
+        <div id="min-dfa-table"></div>
+        <div class="section-divider"><span>Partition Mapping</span></div>
+        <div id="min-dfa-mapping"></div>
+      </div>
+    </section>
+
+    <!-- String Testing -->
+    <section id="test-section" class="test-section hidden">
+      <h3>🧪 String Tester</h3>
+      <div class="test-row">
+        <input type="text" id="test-input" class="regex-input" placeholder="Enter a string to test (leave empty for ε)"
+          autocomplete="off" spellcheck="false">
+        <button class="btn btn-test" id="test-btn">
+          Test String
+        </button>
+      </div>
+      <div id="test-result"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>CS224 Theory of Automata — Final Project &copy; 2025</p>
+    </footer>
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/parser.js"></script>
+  <script src="js/thompson.js"></script>
+  <script src="js/subset.js"></script>
+  <script src="js/minimize.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
